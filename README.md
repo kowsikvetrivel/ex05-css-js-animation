@@ -13,5 +13,7 @@ CSS defines the animations (keyframes, duration and timing). JavaScript starts t
 
 To run it, open `index.html` in a browser.
 
+**Lab record:** [Ex05_CSS_JS_Animation.pdf](Ex05_CSS_JS_Animation.pdf)
+
 ---
 25ITC11 Web Frameworks lab, Experiment 5
