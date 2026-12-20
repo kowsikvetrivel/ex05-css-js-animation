@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS + JavaScript Animation</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px 16px; }
+    #track { padding: 20px 0; border-bottom: 3px solid #999; }
+
+    /* Style for the animated box */
+    #box {
+      position: relative;
+      left: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      background-color: steelblue;
+      cursor: pointer;
+    }
+
+    /* Animation keyframes */
+    @keyframes moveRight {
+      0%   { left: 0; }
+      50%  { left: calc(100% - 80px); }
+      100% { left: 0; }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Animation classes: name, duration and timing */
+    .move {
+      animation-name: moveRight;
+      animation-duration: 3s;
+      animation-timing-function: ease-in-out;
+    }
+    .spin {
+      animation-name: spin;
+      animation-duration: 1s;
+      animation-timing-function: linear;
+    }
+
+    button { margin-top: 20px; padding: 12px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>CSS Animation Triggered by JavaScript</h2>
+  <p>Click the button or press the right arrow key to move the box. Click the box to spin it.</p>
+
+  <div id="track"><div id="box"></div></div>
+  <button onclick="startAnimation('move')">Start Animation</button>
+  <p id="status" aria-live="polite">Ready</p>
+
+  <script>
+    let box = document.getElementById("box");
+    let statusText = document.getElementById("status");
+
+    function startAnimation(className) {
+      box.classList.remove("move", "spin");
+      void box.offsetWidth; // makes the browser restart the animation
+      box.classList.add(className);
+      statusText.textContent = "Animation running: " + className;
+    }
+
+    // Mouse event
+    box.addEventListener("click", function () {
+      startAnimation("spin");
+    });
+
+    // Keyboard event
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowRight") startAnimation("move");
+    });
+
+    // Event sent by the browser when the CSS animation finishes
+    box.addEventListener("animationend", function () {
+      box.classList.remove("move", "spin");
+      statusText.textContent = "Animation finished";
+    });
+  </script>
+</body>
+</html>
